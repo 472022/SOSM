@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIP Calculator - Bigul Style</title>
+    <link rel="stylesheet" href="common-styles.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <div class="calculator-header">
+            <h1>SIP Calculator</h1>
+            <p>Calculate your Systematic Investment Plan returns with the power of compounding</p>
+        </div>
+        
+        <div class="calculator-content">
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="monthlyInvestment">Monthly Investment Amount (₹)</label>
+                    <input type="number" id="monthlyInvestment" class="input-field" value="5000" min="500" step="500">
+                    <div class="slider-container">
+                        <input type="range" id="investmentSlider" class="slider" min="500" max="100000" value="5000" step="500">
+                        <div class="slider-labels">
+                            <span>₹500</span>
+                            <span>₹1,00,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="expectedReturn">Expected Annual Return (%)</label>
+                    <input type="number" id="expectedReturn" class="input-field" value="12" min="1" max="30" step="0.5">
+                    <div class="slider-container">
+                        <input type="range" id="returnSlider" class="slider" min="1" max="30" value="12" step="0.5">
+                        <div class="slider-labels">
+                            <span>1%</span>
+                            <span>30%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="timePeriod">Investment Period (Years)</label>
+                    <input type="number" id="timePeriod" class="input-field" value="10" min="1" max="40" step="1">
+                    <div class="slider-container">
+                        <input type="range" id="periodSlider" class="slider" min="1" max="40" value="10" step="1">
+                        <div class="slider-labels">
+                            <span>1 Year</span>
+                            <span>40 Years</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="stepUpPercentage">Annual Step-up (%)</label>
+                    <input type="number" id="stepUpPercentage" class="input-field" value="0" min="0" max="20" step="1">
+                    <div class="slider-container">
+                        <input type="range" id="stepUpSlider" class="slider" min="0" max="20" value="0" step="1">
+                        <div class="slider-labels">
+                            <span>0%</span>
+                            <span>20%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="calculate-btn" onclick="calculateSIP()">Calculate SIP Returns</button>
+            </div>
+
+            <div class="output-section">
+                <div class="result-card">
+                    <div class="result-title">Investment Summary</div>
+                    <div class="result-item">
+                        <span class="result-label">Total Investment</span>
+                        <span class="result-value" id="totalInvestment">₹ 0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Wealth Gained</span>
+                        <span class="result-value" id="wealthGained">₹ 0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Maturity Amount</span>
+                        <span class="result-value primary" id="maturityAmount">₹ 0</span>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-title">Additional Details</div>
+                    <div class="result-item">
+                        <span class="result-label">Monthly Investment (Final Year)</span>
+                        <span class="result-value" id="finalMonthlyInvestment">₹ 0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Months</span>
+                        <span class="result-value" id="totalMonths">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Effective Annual Return</span>
+                        <span class="result-value" id="effectiveReturn">0%</span>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-title">Investment vs Returns</div>
+                    <div style="height: 200px; background: linear-gradient(45deg, #667eea 0%, #764ba2 50%, #10b981 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 0.9rem; opacity: 0.8;">Investment Growth Chart</div>
+                            <div style="font-size: 1.1rem; margin-top: 5px;" id="chartSummary">Visual representation of your SIP growth</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2>What is SIP?</h2>
+            <p>Systematic Investment Plan (SIP) is a method of investing in mutual funds where you invest a fixed amount regularly. SIP helps you benefit from rupee cost averaging and the power of compounding over time.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Rupee Cost Averaging</h3>
+                    <p>Reduce the impact of market volatility by investing regularly</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Power of Compounding</h3>
+                    <p>Your returns generate their own returns over time</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Disciplined Investing</h3>
+                    <p>Build a habit of regular investing for long-term wealth creation</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Flexible Investment</h3>
+                    <p>Start with as low as ₹500 per month and increase over time</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="sip-calculator.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compound Interest Calculator - Bigul Style</title>
+    <link rel="stylesheet" href="common-styles.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <div class="calculator-header">
+            <h1>Compound Interest Calculator</h1>
+            <p>Calculate the power of compounding on your investments over time</p>
+        </div>
+        
+        <div class="calculator-content">
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="principalAmount">Principal Amount (₹)</label>
+                    <input type="number" id="principalAmount" class="input-field" value="100000" min="1000" step="1000">
+                    <div class="slider-container">
+                        <input type="range" id="principalSlider" class="slider" min="1000" max="10000000" value="100000" step="1000">
+                        <div class="slider-labels">
+                            <span>₹1,000</span>
+                            <span>₹1,00,00,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="interestRate">Annual Interest Rate (%)</label>
+                    <input type="number" id="interestRate" class="input-field" value="10" min="0.1" max="30" step="0.1">
+                    <div class="slider-container">
+                        <input type="range" id="rateSlider" class="slider" min="0.1" max="30" value="10" step="0.1">
+                        <div class="slider-labels">
+                            <span>0.1%</span>
+                            <span>30%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="timePeriod">Time Period (Years)</label>
+                    <input type="number" id="timePeriod" class="input-field" value="5" min="1" max="50" step="1">
+                    <div class="slider-container">
+                        <input type="range" id="timeSlider" class="slider" min="1" max="50" value="5" step="1">
+                        <div class="slider-labels">
+                            <span>1 Year</span>
+                            <span>50 Years</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="compoundFrequency">Compounding Frequency</label>
+                    <select class="select-field" id="compoundFrequency">
+                        <option value="1">Annually</option>
+                        <option value="2">Semi-Annually</option>
+                        <option value="4">Quarterly</option>
+                        <option value="12" selected>Monthly</option>
+                        <option value="365">Daily</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="additionalContribution">Additional Monthly Contribution (₹)</label>
+                    <input type="number" id="additionalContribution" class="input-field" value="0" min="0" step="500">
+                    <div class="slider-container">
+                        <input type="range" id="contributionSlider" class="slider" min="0" max="50000" value="0" step="500">
+                        <div class="slider-labels">
+                            <span>₹0</span>
+                            <span>₹50,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="calculate-btn" onclick="calculateCompoundInterest()">Calculate Compound Interest</button>
+            </div>
+
+            <div class="output-section">
+                <div class="result-card">
+                    <div class="result-title">Investment Summary</div>
+                    <div class="result-item">
+                        <span class="result-label">Principal Amount</span>
+                        <span class="result-value" id="displayPrincipal">₹ 0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Contributions</span>
+                        <span class="result-value" id="totalContributions">₹ 0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Investment</span>
+                        <span class="result-value" id="totalInvestment">₹ 0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Compound Interest Earned</span>
+                        <span class="result-value" id="interestEarned">₹ 0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Final Amount</span>
+                        <span class="result-value primary" id="finalAmount">₹ 0</span>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-title">Growth Analysis</div>
+                    <div class="result-item">
+                        <span class="result-label">Effective Annual Rate</span>
+                        <span class="result-value" id="effectiveRate">0%</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Return</span>
+                        <span class="result-value" id="totalReturn">0%</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Money Multiplier</span>
+                        <span class="result-value" id="multiplier">0x</span>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-title">Year-wise Breakdown</div>
+                    <div style="max-height: 200px; overflow-y: auto;" id="yearlyBreakdown">
+                        <!-- Yearly breakdown will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2>What is Compound Interest?</h2>
+            <p>Compound interest is the interest calculated on the initial principal and also on the accumulated interest from previous periods. It's often called "interest on interest" and makes your money grow exponentially over time.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Exponential Growth</h3>
+                    <p>Your money grows faster as interest earns interest</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Time Factor</h3>
+                    <p>The longer you invest, the more powerful compounding becomes</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Frequency Matters</h3>
+                    <p>More frequent compounding leads to higher returns</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Regular Contributions</h3>
+                    <p>Adding money regularly amplifies the compounding effect</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="compound-interest-calculator.js"></script>
+</body>
+</html>
+

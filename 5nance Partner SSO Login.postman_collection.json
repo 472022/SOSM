@@ -1,0 +1,194 @@
+{
+	"info": {
+		"_postman_id": "734c1de8-428a-48c2-9dfc-4f9dda7ca6ec",
+		"name": "5nance Partner SSO Login",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "17648604",
+		"_collection_link": "https://galactic-shuttle-114177.postman.co/workspace/My-Workspace~6e356078-1bcd-43e8-80c3-702257cdd719/collection/17648604-734c1de8-428a-48c2-9dfc-4f9dda7ca6ec?action=share&source=collection_link&creator=17648604"
+	},
+	"item": [
+		{
+			"name": "Generate Token",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "partner_id",
+						"value": "sasa",
+						"type": "text",
+						"disabled": true
+					},
+					{
+						"key": "partner_secret",
+						"value": "sadsdwrewrew",
+						"type": "text",
+						"disabled": true
+					}
+				],
+				"url": {
+					"raw": "https://uat.5nance.in/partner/Generateconsent?PartnerID=24A41F39&PartnerSecret=284723643BE84F96BC83",
+					"protocol": "https",
+					"host": [
+						"uat",
+						"5nance",
+						"in"
+					],
+					"path": [
+						"partner",
+						"Generateconsent"
+					],
+					"query": [
+						{
+							"key": "PartnerID",
+							"value": "24A41F39"
+						},
+						{
+							"key": "PartnerSecret",
+							"value": "284723643BE84F96BC83"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "User Registration",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "UserName",
+							"value": "asdasdgswqr344ff49441@sadfdsf.co",
+							"type": "text"
+						},
+						{
+							"key": "MobileNumber",
+							"value": "6344621329",
+							"type": "text"
+						},
+						{
+							"key": "FirstName",
+							"value": "Vishal",
+							"type": "text"
+						},
+						{
+							"key": "Middle Name",
+							"value": "S",
+							"type": "text"
+						},
+						{
+							"key": "LastName",
+							"value": "Sangoi",
+							"type": "text"
+						},
+						{
+							"key": "Password",
+							"value": "admin$123",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "https://uat.5nance.in/partner/ClientDetails?PartnerID=24A41F39&AccessToken=0x8E335DDDA053531DC2E3AC6B1210232685AAF7854D84767410B3AFDFD0D813A5",
+					"protocol": "https",
+					"host": [
+						"uat",
+						"5nance",
+						"in"
+					],
+					"path": [
+						"partner",
+						"ClientDetails"
+					],
+					"query": [
+						{
+							"key": "PartnerID",
+							"value": "24A41F39"
+						},
+						{
+							"key": "AccessToken",
+							"value": "0x8E335DDDA053531DC2E3AC6B1210232685AAF7854D84767410B3AFDFD0D813A5"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SSO Login",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://uat.5nance.in/partner/SSOLogin?APPKey=24A41F39&AccessToken=0x8E335DDDA053531DC2E3AC6B1210232685AAF7854D84767410B3AFDFD0D813A5&RegistrationID=3340fa34-3727-4b40-b9e2-5fa959e7f519&product=allrounder",
+					"protocol": "https",
+					"host": [
+						"uat",
+						"5nance",
+						"in"
+					],
+					"path": [
+						"partner",
+						"SSOLogin"
+					],
+					"query": [
+						{
+							"key": "APPKey",
+							"value": "24A41F39"
+						},
+						{
+							"key": "AccessToken",
+							"value": "0x8E335DDDA053531DC2E3AC6B1210232685AAF7854D84767410B3AFDFD0D813A5"
+						},
+						{
+							"key": "RegistrationID",
+							"value": "3340fa34-3727-4b40-b9e2-5fa959e7f519"
+						},
+						{
+							"key": "product",
+							"value": "allrounder"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "All Rounder customer data",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://uat.5nance.in/partner/GetAllRounderSummary?PartnerID=24A41F39&AccessToken=0x6FEE85FDA765EC66296A5D65DA13C2D5EB4549A29E05669F219BFF9E6FFD58DE",
+					"protocol": "https",
+					"host": [
+						"uat",
+						"5nance",
+						"in"
+					],
+					"path": [
+						"partner",
+						"GetAllRounderSummary"
+					],
+					"query": [
+						{
+							"key": "PartnerID",
+							"value": "24A41F39"
+						},
+						{
+							"key": "AccessToken",
+							"value": "0x6FEE85FDA765EC66296A5D65DA13C2D5EB4549A29E05669F219BFF9E6FFD58DE"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

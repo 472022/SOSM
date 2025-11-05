@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brokerage Calculator - Bigul Style</title>
+    <link rel="stylesheet" href="common-styles.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <div class="calculator-header">
+            <h1>Brokerage Calculator</h1>
+            <p>Calculate exactly how much you will pay in brokerage and your breakeven</p>
+        </div>
+        
+        <div class="calculator-content">
+            <div class="input-section">
+                <div class="input-group">
+                    <label>Trading Type</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="intraday" name="tradingType" value="intraday" checked>
+                            <label for="intraday">Intraday</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="delivery" name="tradingType" value="delivery">
+                            <label for="delivery">Delivery</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Segment</label>
+                    <select class="select-field" id="segment">
+                        <option value="equity">Equity</option>
+                        <option value="commodities">Commodities</option>
+                        <option value="currency">Currency</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="quantity">Quantity</label>
+                    <input type="number" id="quantity" class="input-field" value="1" min="1">
+                </div>
+
+                <div class="input-group">
+                    <label for="buyPrice">Buy Price (₹)</label>
+                    <input type="number" id="buyPrice" class="input-field" value="100" min="0" step="0.01">
+                </div>
+
+                <div class="input-group">
+                    <label for="sellPrice">Sell Price (₹)</label>
+                    <input type="number" id="sellPrice" class="input-field" value="105" min="0" step="0.01">
+                </div>
+
+                <button class="calculate-btn" onclick="calculateBrokerage()">Calculate Brokerage</button>
+            </div>
+
+            <div class="output-section">
+                <div class="result-card">
+                    <div class="result-title">Summary</div>
+                    <div class="result-item">
+                        <span class="result-label">Brokerage</span>
+                        <span class="result-value" id="brokerage">₹ 0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Other Charges</span>
+                        <span class="result-value" id="otherCharges">₹ 0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Breakeven</span>
+                        <span class="result-value primary" id="breakeven">₹ 0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Net P&L</span>
+                        <span class="result-value primary" id="netPnL">₹ 0.00</span>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-title">Detailed Breakdown</div>
+                    <div class="result-item">
+                        <span class="result-label">Brokerage</span>
+                        <span class="result-value" id="detailedBrokerage">₹ 0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">STT/CTT</span>
+                        <span class="result-value" id="stt">₹ 0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Transaction Charges</span>
+                        <span class="result-value" id="transactionCharges">₹ 0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Clearing Charges</span>
+                        <span class="result-value" id="clearingCharges">₹ 0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">GST</span>
+                        <span class="result-value" id="gst">₹ 0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">State Stamp Duty</span>
+                        <span class="result-value" id="stampDuty">₹ 0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">SEBI Turnover Fees</span>
+                        <span class="result-value" id="sebiTurnover">₹ 0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2>What is a Brokerage Calculator?</h2>
+            <p>A brokerage calculator is an online tool that helps traders calculate the exact charges they will pay for their trades. It computes brokerage fees, transaction costs, GST, Securities Transaction Tax (STT), and stamp duty costs.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Real-time Calculation</h3>
+                    <p>Get instant results for all trading charges and fees</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Multiple Segments</h3>
+                    <p>Calculate for Equity, Commodities, and Currency trading</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Detailed Breakdown</h3>
+                    <p>See complete breakdown of all charges and taxes</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Breakeven Analysis</h3>
+                    <p>Know the exact price at which you break even</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="brokerage-calculator.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixed Deposit Calculator - Bigul Style</title>
+    <link rel="stylesheet" href="common-styles.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <div class="calculator-header">
+            <h1>Fixed Deposit Calculator</h1>
+            <p>Calculate your Fixed Deposit returns and maturity amount</p>
+        </div>
+        
+        <div class="calculator-content">
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="depositAmount">Deposit Amount (₹)</label>
+                    <input type="number" id="depositAmount" class="input-field" value="100000" min="1000" step="1000">
+                    <div class="slider-container">
+                        <input type="range" id="amountSlider" class="slider" min="1000" max="10000000" value="100000" step="1000">
+                        <div class="slider-labels">
+                            <span>₹1,000</span>
+                            <span>₹1,00,00,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="interestRate">Annual Interest Rate (%)</label>
+                    <input type="number" id="interestRate" class="input-field" value="6.5" min="1" max="15" step="0.1">
+                    <div class="slider-container">
+                        <input type="range" id="rateSlider" class="slider" min="1" max="15" value="6.5" step="0.1">
+                        <div class="slider-labels">
+                            <span>1%</span>
+                            <span>15%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="tenure">Tenure</label>
+                    <select class="select-field" id="tenureType">
+                        <option value="years">Years</option>
+                        <option value="months">Months</option>
+                        <option value="days">Days</option>
+                    </select>
+                    <input type="number" id="tenure" class="input-field" value="3" min="1" step="1" style="margin-top: 10px;">
+                    <div class="slider-container">
+                        <input type="range" id="tenureSlider" class="slider" min="1" max="10" value="3" step="1">
+                        <div class="slider-labels">
+                            <span id="minTenure">1 Year</span>
+                            <span id="maxTenure">10 Years</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="compoundingFrequency">Compounding Frequency</label>
+                    <select class="select-field" id="compoundingFrequency">
+                        <option value="1">Annually</option>
+                        <option value="2">Half-Yearly</option>
+                        <option value="4" selected>Quarterly</option>
+                        <option value="12">Monthly</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="taxRate">Tax Rate (%)</label>
+                    <input type="number" id="taxRate" class="input-field" value="30" min="0" max="50" step="1">
+                    <div class="slider-container">
+                        <input type="range" id="taxSlider" class="slider" min="0" max="50" value="30" step="1">
+                        <div class="slider-labels">
+                            <span>0%</span>
+                            <span>50%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="calculate-btn" onclick="calculateFD()">Calculate FD Returns</button>
+            </div>
+
+            <div class="output-section">
+                <div class="result-card">
+                    <div class="result-title">FD Summary</div>
+                    <div class="result-item">
+                        <span class="result-label">Principal Amount</span>
+                        <span class="result-value" id="principalAmount">₹ 0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Interest Earned</span>
+                        <span class="result-value" id="interestEarned">₹ 0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Maturity Amount</span>
+                        <span class="result-value primary" id="maturityAmount">₹ 0</span>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-title">Tax Calculation</div>
+                    <div class="result-item">
+                        <span class="result-label">Taxable Interest</span>
+                        <span class="result-value" id="taxableInterest">₹ 0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Tax Deducted</span>
+                        <span class="result-value" id="taxDeducted">₹ 0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Post-Tax Interest</span>
+                        <span class="result-value" id="postTaxInterest">₹ 0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Post-Tax Maturity</span>
+                        <span class="result-value primary" id="postTaxMaturity">₹ 0</span>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-title">Additional Details</div>
+                    <div class="result-item">
+                        <span class="result-label">Effective Annual Rate</span>
+                        <span class="result-value" id="effectiveRate">0%</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Return</span>
+                        <span class="result-value" id="totalReturn">0%</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Monthly Interest</span>
+                        <span class="result-value" id="monthlyInterest">₹ 0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2>What is Fixed Deposit?</h2>
+            <p>Fixed Deposit (FD) is a financial instrument provided by banks and NBFCs which provides investors with a higher rate of interest than a regular savings account, until the given maturity date.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Guaranteed Returns</h3>
+                    <p>Fixed and assured returns with no market risk</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Flexible Tenure</h3>
+                    <p>Choose tenure from 7 days to 10 years as per your needs</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Compound Interest</h3>
+                    <p>Benefit from quarterly compounding for higher returns</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Tax Benefits</h3>
+                    <p>Tax-saving FDs available under Section 80C</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="fd-calculator.js"></script>
+</body>
+</html>
+

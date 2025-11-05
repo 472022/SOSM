@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Share Market Platform</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>tailwind.config={theme:{extend:{colors:{primary:'#1e40af',secondary:'#3b82f6'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+<style>
+:where([class^="ri-"])::before { content: "\f3c2"; }
+.password-toggle { cursor: pointer; }
+.social-btn:hover { transform: translateY(-1px); }
+.form-input:focus { box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+</style>
+</head>
+<body class="min-h-screen flex">
+<div class="hidden lg:flex w-1/2 bg-primary relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-b from-primary/90 to-primary/50 z-10"></div>
+<img src="https://readdy.ai/api/search-image?query=modern%20financial%20district%20with%20skyscrapers%20at%20sunset%2C%20dramatic%20sky%20with%20golden%20light%20streaming%20through%20buildings%2C%20professional%20corporate%20atmosphere%2C%20high-end%20financial%20center%20with%20glass%20buildings%20reflecting%20light%2C%20clean%20architectural%20composition&width=1200&height=1600&seq=1&orientation=portrait" class="absolute inset-0 w-full h-full object-cover" alt="Share Market">
+<div class="relative z-20 p-12 text-white">
+<h2 class="text-4xl font-bold mb-4">Welcome to Share Market</h2>
+<p class="text-lg opacity-90">Your trusted platform for smart investments and secure trading</p>
+</div>
+</div>
+<div class="w-full lg:w-1/2 flex items-center justify-center p-8 bg-white">
+<div class="w-full max-w-md">
+<div class="text-center mb-8">
+<div class="font-['Pacifico'] text-3xl text-primary mb-2">logo</div>
+<h1 class="text-2xl font-bold text-gray-900 mb-2">Welcome Back</h1>
+<p class="text-gray-600 text-sm">Sign in to your Share Market account</p>
+</div>
+<form class="space-y-6">
+<div>
+<label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-mail-line text-gray-400"></i>
+</div>
+</div>
+<input type="email" id="email" class="form-input w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary transition-colors text-sm" placeholder="Enter your email address" required>
+</div>
+</div>
+<div>
+<label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-lock-line text-gray-400"></i>
+</div>
+</div>
+<input type="password" id="password" class="form-input w-full pl-10 pr-12 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary transition-colors text-sm" placeholder="Enter your password" required>
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+<div class="w-5 h-5 flex items-center justify-center password-toggle" onclick="togglePassword()">
+<i class="ri-eye-line text-gray-400" id="password-toggle-icon"></i>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center">
+<div class="relative">
+<input type="checkbox" id="remember" class="sr-only">
+<div class="w-4 h-4 border-2 border-gray-300 rounded cursor-pointer flex items-center justify-center remember-checkbox" onclick="toggleRemember()">
+<i class="ri-check-line text-white text-xs hidden check-icon"></i>
+</div>
+</div>
+<label for="remember" class="ml-2 text-sm text-gray-600 cursor-pointer">Remember me</label>
+</div>
+<a href="#" class="text-sm text-primary hover:text-primary/80 transition-colors">Forgot password?</a>
+</div>
+<button type="submit" class="!rounded-button whitespace-nowrap w-full bg-primary text-white py-3 px-4 rounded-lg hover:bg-primary/90 transition-colors font-medium text-sm">
+Sign In
+</button>
+</form>
+<div class="mt-6">
+<div class="relative">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-gray-300"></div>
+</div>
+<div class="relative flex justify-center text-sm">
+<span class="px-2 bg-white text-gray-500">Or continue with</span>
+</div>
+</div>
+<div class="mt-6 grid grid-cols-3 gap-3">
+<button class="!rounded-button whitespace-nowrap social-btn flex justify-center items-center py-2 px-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-all">
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-google-fill text-red-500"></i>
+</div>
+</button>
+<button class="!rounded-button whitespace-nowrap social-btn flex justify-center items-center py-2 px-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-all">
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-apple-fill text-gray-900"></i>
+</div>
+</button>
+<button class="!rounded-button whitespace-nowrap social-btn flex justify-center items-center py-2 px-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-all">
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-facebook-fill text-blue-600"></i>
+</div>
+</button>
+</div>
+</div>
+<div class="mt-8 text-center">
+<p class="text-sm text-gray-600">
+Don't have an account?
+<a href="#" class="text-primary hover:text-primary/80 transition-colors font-medium">Sign up now</a>
+</p>
+</div>
+<div class="mt-8 pt-6 border-t border-gray-200">
+<div class="flex justify-center space-x-6 text-xs text-gray-500">
+<a href="#" class="hover:text-gray-700 transition-colors">Terms of Service</a>
+<a href="#" class="hover:text-gray-700 transition-colors">Privacy Policy</a>
+<a href="#" class="hover:text-gray-700 transition-colors">Support</a>
+</div>
+<div class="text-center mt-2">
+<p class="text-xs text-gray-400">© 2025 Share Market Platform. All rights reserved.</p>
+</div>
+</div>
+</div>
+<script id="password-toggle-script">
+function togglePassword() {
+const passwordInput = document.getElementById('password');
+const toggleIcon = document.getElementById('password-toggle-icon');
+if (passwordInput.type === 'password') {
+passwordInput.type = 'text';
+toggleIcon.className = 'ri-eye-off-line text-gray-400';
+} else {
+passwordInput.type = 'password';
+toggleIcon.className = 'ri-eye-line text-gray-400';
+}
+}
+</script>
+<script id="remember-checkbox-script">
+function toggleRemember() {
+const checkbox = document.getElementById('remember');
+const checkboxDiv = document.querySelector('.remember-checkbox');
+const checkIcon = document.querySelector('.check-icon');
+checkbox.checked = !checkbox.checked;
+if (checkbox.checked) {
+checkboxDiv.classList.add('bg-primary', 'border-primary');
+checkboxDiv.classList.remove('border-gray-300');
+checkIcon.classList.remove('hidden');
+} else {
+checkboxDiv.classList.remove('bg-primary', 'border-primary');
+checkboxDiv.classList.add('border-gray-300');
+checkIcon.classList.add('hidden');
+}
+}
+</script>
+<script id="form-validation-script">
+document.addEventListener('DOMContentLoaded', function() {
+const form = document.querySelector('form');
+const emailInput = document.getElementById('email');
+const passwordInput = document.getElementById('password');
+form.addEventListener('submit', function(e) {
+e.preventDefault();
+const email = emailInput.value.trim();
+const password = passwordInput.value.trim();
+if (!email || !password) {
+alert('Please fill in all required fields.');
+return;
+}
+if (!isValidEmail(email)) {
+alert('Please enter a valid email address.');
+return;
+}
+console.log('Login attempt:', { email, password: '***' });
+alert('Login functionality would be implemented here.');
+});
+function isValidEmail(email) {
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+return emailRegex.test(email);
+}
+});
+</script>
+</body>
+</html>

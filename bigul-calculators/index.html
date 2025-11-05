@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bigul Style Financial Calculators</title>
+    <link rel="stylesheet" href="common-styles.css">
+    <style>
+        .calculators-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .calculator-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #e0e6ed;
+        }
+        
+        .calculator-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.15);
+        }
+        
+        .calculator-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .calculator-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        
+        .calculator-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .calculator-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .hero-section {
+            text-align: center;
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .hero-section h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero-section p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.2rem;
+            }
+            
+            .calculators-grid {
+                padding: 20px;
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-section">
+        <h1>Financial Calculators</h1>
+        <p>Plan your financial future with our comprehensive suite of calculators designed in Bigul's signature style</p>
+    </div>
+    
+    <div class="calculators-grid">
+        <div class="calculator-card">
+            <h3>Brokerage Calculator</h3>
+            <p>Calculate exactly how much you will pay in brokerage charges for equity, commodities, and currency trading. Get detailed breakdown of all charges including STT, transaction charges, and GST.</p>
+            <a href="brokerage-calculator.html" class="calculator-link">Calculate Brokerage</a>
+        </div>
+        
+        <div class="calculator-card">
+            <h3>SIP Calculator</h3>
+            <p>Calculate your Systematic Investment Plan returns with the power of compounding. Plan your monthly investments and see how they grow over time with step-up options.</p>
+            <a href="sip-calculator.html" class="calculator-link">Calculate SIP</a>
+        </div>
+        
+        <div class="calculator-card">
+            <h3>Compound Interest Calculator</h3>
+            <p>Discover the magic of compound interest on your investments. Calculate how your money grows exponentially over time with different compounding frequencies.</p>
+            <a href="compound-interest-calculator.html" class="calculator-link">Calculate Compound Interest</a>
+        </div>
+        
+        <div class="calculator-card">
+            <h3>Fixed Deposit Calculator</h3>
+            <p>Calculate your Fixed Deposit returns and maturity amount. Compare different tenure options and understand the impact of taxes on your FD investments.</p>
+            <a href="fd-calculator.html" class="calculator-link">Calculate FD Returns</a>
+        </div>
+        
+        <div class="calculator-card">
+            <h3>PPF Calculator</h3>
+            <p>Plan your Public Provident Fund investments for long-term wealth creation. Calculate tax benefits, maturity amount, and retirement planning with PPF.</p>
+            <a href="ppf-calculator.html" class="calculator-link">Calculate PPF</a>
+        </div>
+        
+        <div class="calculator-card">
+            <h3>More Calculators Coming Soon</h3>
+            <p>We're working on adding more calculators including GST Calculator, Mutual Fund Calculator, ELSS Calculator, and many more financial planning tools.</p>
+            <a href="#" class="calculator-link" style="opacity: 0.6; cursor: not-allowed;">Coming Soon</a>
+        </div>
+    </div>
+    
+    <div class="info-section">
+        <h2>Why Use Our Financial Calculators?</h2>
+        <p>Our calculators are designed with precision and user experience in mind. Each calculator provides detailed breakdowns, real-time calculations, and comprehensive analysis to help you make informed financial decisions.</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>Accurate Calculations</h3>
+                <p>All calculators use precise mathematical formulas and current market rates</p>
+            </div>
+            <div class="feature-card">
+                <h3>Real-time Results</h3>
+                <p>Get instant results as you adjust input parameters</p>
+            </div>
+            <div class="feature-card">
+                <h3>Detailed Breakdown</h3>
+                <p>Understand every component of your financial calculations</p>
+            </div>
+            <div class="feature-card">
+                <h3>Mobile Responsive</h3>
+                <p>Use our calculators on any device, anywhere, anytime</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

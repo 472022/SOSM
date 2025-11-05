@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPF Calculator - Bigul Style</title>
+    <link rel="stylesheet" href="common-styles.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <div class="calculator-header">
+            <h1>PPF Calculator</h1>
+            <p>Calculate your Public Provident Fund returns and maturity amount</p>
+        </div>
+        
+        <div class="calculator-content">
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="yearlyInvestment">Yearly Investment (₹)</label>
+                    <input type="number" id="yearlyInvestment" class="input-field" value="150000" min="500" max="150000" step="500">
+                    <div class="slider-container">
+                        <input type="range" id="investmentSlider" class="slider" min="500" max="150000" value="150000" step="500">
+                        <div class="slider-labels">
+                            <span>₹500</span>
+                            <span>₹1,50,000</span>
+                        </div>
+                    </div>
+                    <small style="color: #666; font-size: 0.85rem;">Maximum investment: ₹1,50,000 per year</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="currentAge">Current Age (Years)</label>
+                    <input type="number" id="currentAge" class="input-field" value="30" min="18" max="65" step="1">
+                    <div class="slider-container">
+                        <input type="range" id="ageSlider" class="slider" min="18" max="65" value="30" step="1">
+                        <div class="slider-labels">
+                            <span>18 Years</span>
+                            <span>65 Years</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="ppfTenure">PPF Tenure (Years)</label>
+                    <select class="select-field" id="ppfTenure">
+                        <option value="15" selected>15 Years (Minimum)</option>
+                        <option value="20">20 Years</option>
+                        <option value="25">25 Years</option>
+                        <option value="30">30 Years</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="interestRate">Expected Interest Rate (%)</label>
+                    <input type="number" id="interestRate" class="input-field" value="7.1" min="6" max="10" step="0.1">
+                    <div class="slider-container">
+                        <input type="range" id="rateSlider" class="slider" min="6" max="10" value="7.1" step="0.1">
+                        <div class="slider-labels">
+                            <span>6%</span>
+                            <span>10%</span>
+                        </div>
+                    </div>
+                    <small style="color: #666; font-size: 0.85rem;">Current PPF rate: 7.1% (as of 2024)</small>
+                </div>
+
+                <div class="input-group">
+                    <label>Investment Pattern</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="lumpsum" name="investmentPattern" value="lumpsum" checked>
+                            <label for="lumpsum">Lump Sum (Beginning of Year)</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="monthly" name="investmentPattern" value="monthly">
+                            <label for="monthly">Monthly SIP</label>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="calculate-btn" onclick="calculatePPF()">Calculate PPF Returns</button>
+            </div>
+
+            <div class="output-section">
+                <div class="result-card">
+                    <div class="result-title">PPF Summary</div>
+                    <div class="result-item">
+                        <span class="result-label">Total Investment</span>
+                        <span class="result-value" id="totalInvestment">₹ 0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Interest Earned</span>
+                        <span class="result-value" id="interestEarned">₹ 0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Maturity Amount</span>
+                        <span class="result-value primary" id="maturityAmount">₹ 0</span>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-title">Tax Benefits</div>
+                    <div class="result-item">
+                        <span class="result-label">Tax Saved (30% bracket)</span>
+                        <span class="result-value" id="taxSaved">₹ 0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Effective Investment</span>
+                        <span class="result-value" id="effectiveInvestment">₹ 0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Tax-free Maturity</span>
+                        <span class="result-value primary" id="taxFreeMaturity">₹ 0</span>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-title">Retirement Planning</div>
+                    <div class="result-item">
+                        <span class="result-label">Age at Maturity</span>
+                        <span class="result-value" id="maturityAge">0 Years</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Monthly Pension (4% withdrawal)</span>
+                        <span class="result-value" id="monthlyPension">₹ 0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Wealth Multiplier</span>
+                        <span class="result-value" id="wealthMultiplier">0x</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2>What is PPF?</h2>
+            <p>Public Provident Fund (PPF) is a long-term savings scheme backed by the Government of India. It offers attractive interest rates, tax benefits, and complete tax-free maturity proceeds.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Triple Tax Benefit</h3>
+                    <p>Tax deduction on investment, tax-free interest, and tax-free maturity</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Government Backed</h3>
+                    <p>100% safe investment backed by Government of India</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Long-term Wealth</h3>
+                    <p>15-year lock-in period ensures disciplined long-term savings</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Loan Facility</h3>
+                    <p>Loan available from 3rd year and partial withdrawal from 7th year</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="ppf-calculator.js"></script>
+</body>
+</html>
+
